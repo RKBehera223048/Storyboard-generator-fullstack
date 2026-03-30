@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+ENV/
+
+# Node/Next.js
+node_modules/
+.next/
+build/
+out/
+*.log
+
+# App specific
+storyboards/
+!storyboards/.gitkeep
+transformer/keras_metadata.pb
+
+# Docker
+.env
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

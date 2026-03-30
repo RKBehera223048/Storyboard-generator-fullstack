@@ -1,0 +1,39 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/storyboards:/app/storyboards        # Persistent image storage
+      - hf_cache:/root/.cache/huggingface    # Model Huggingface cache
+    environment:
+      # Connects to Ollama running on the host OS
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      # Adjust inference steps (default 9 for turbo models)
+      - INFERENCE_STEPS=9
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    deploy:
+      resources:
+        reservations:
+          # Enable GPU passthrough if NVIDIA Container Toolkit is installed
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  frontend:
+    build: 
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      # Server-side API calls to backend container
+      - NEXT_PUBLIC_API_URL=http://backend:8000
+    # Enable standalone mode output for Next.js build
+    # NEXT_PRIVATE_STANDALONE=true is not strictly needed here as we use output: "standalone" in next.config.ts
+
+volumes:
+  hf_cache:

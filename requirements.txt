@@ -1,0 +1,11 @@
+diffusers>=0.29.0
+torch
+accelerate
+gradio
+ollama
+sentencepiece
+protobuf
+transformers
+peft
+huggingface_hub
+gguf>=0.10.0

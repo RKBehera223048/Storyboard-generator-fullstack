@@ -1,0 +1,15 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+diffusers>=0.29.0
+torch
+accelerate
+ollama
+sentencepiece
+protobuf
+transformers
+peft
+huggingface_hub
+gguf>=0.10.0
+python-multipart
+pydantic>=2.0
+sympy==1.12
